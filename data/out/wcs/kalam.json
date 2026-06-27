@@ -1,0 +1,1864 @@
+{
+  "language": "Kalam",
+  "lang_nr": 51,
+  "iso_639_3": "kmh",
+  "family": "East New Guinea Highlands",
+  "country": "Papua New Guinea",
+  "n_speakers": 25,
+  "chips": {
+    "E29": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "C23": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "F4": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "I36": {
+      "modal_term": "A",
+      "consensus": 0.16,
+      "n_speakers": 25
+    },
+    "C20": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "C6": {
+      "modal_term": "W",
+      "consensus": 0.4583,
+      "n_speakers": 24
+    },
+    "E15": {
+      "modal_term": "K",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "H40": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "G6": {
+      "modal_term": "W",
+      "consensus": 0.1667,
+      "n_speakers": 24
+    },
+    "I30": {
+      "modal_term": "M",
+      "consensus": 0.8333,
+      "n_speakers": 24
+    },
+    "I22": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "C11": {
+      "modal_term": "W",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "I18": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "I26": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "C35": {
+      "modal_term": "T",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "C0": {
+      "modal_term": "T",
+      "consensus": 1.0,
+      "n_speakers": 25
+    },
+    "E3": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "I11": {
+      "modal_term": "S",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "E27": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F16": {
+      "modal_term": "K",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "E39": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "B10": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "F34": {
+      "modal_term": "M",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "H10": {
+      "modal_term": "S",
+      "consensus": 0.3182,
+      "n_speakers": 22
+    },
+    "G24": {
+      "modal_term": "M",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "H30": {
+      "modal_term": "M",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "B5": {
+      "modal_term": "T",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "E38": {
+      "modal_term": "L",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "D18": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F6": {
+      "modal_term": "L",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "C24": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "E36": {
+      "modal_term": "L",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "D15": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "F28": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D3": {
+      "modal_term": "L",
+      "consensus": 0.5,
+      "n_speakers": 24
+    },
+    "I20": {
+      "modal_term": "K",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "E30": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "G39": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "G16": {
+      "modal_term": "K",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "E25": {
+      "modal_term": "M",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "H3": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "E10": {
+      "modal_term": "W",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "I29": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "B40": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "E17": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F0": {
+      "modal_term": "T",
+      "consensus": 0.4167,
+      "n_speakers": 24
+    },
+    "I17": {
+      "modal_term": "K",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "E8": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D25": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "I35": {
+      "modal_term": "L",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "H8": {
+      "modal_term": "S",
+      "consensus": 0.25,
+      "n_speakers": 24
+    },
+    "B16": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "H39": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "G15": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "E24": {
+      "modal_term": "M",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "C4": {
+      "modal_term": "W",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "H24": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "F10": {
+      "modal_term": "W",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "C34": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "I25": {
+      "modal_term": "M",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "H2": {
+      "modal_term": "L",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "E32": {
+      "modal_term": "M",
+      "consensus": 0.3478,
+      "n_speakers": 23
+    },
+    "D1": {
+      "modal_term": "L",
+      "consensus": 0.4167,
+      "n_speakers": 24
+    },
+    "G29": {
+      "modal_term": "M",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "F39": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "B8": {
+      "modal_term": "T",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "C18": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "E37": {
+      "modal_term": "L",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "G12": {
+      "modal_term": "W",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "C32": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "I1": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G19": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "H34": {
+      "modal_term": "L",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "C26": {
+      "modal_term": "T",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "I16": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "F5": {
+      "modal_term": "L",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F24": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "C36": {
+      "modal_term": "T",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "H0": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "G28": {
+      "modal_term": "M",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "E14": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "D22": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "B9": {
+      "modal_term": "T",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "C3": {
+      "modal_term": "W",
+      "consensus": 0.25,
+      "n_speakers": 24
+    },
+    "F18": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "D37": {
+      "modal_term": "L",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "I13": {
+      "modal_term": "S",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "G36": {
+      "modal_term": "L",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "J0": {
+      "modal_term": "S",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "I23": {
+      "modal_term": "M",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "D13": {
+      "modal_term": "W",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "B7": {
+      "modal_term": "T",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "G26": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "I8": {
+      "modal_term": "S",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "B18": {
+      "modal_term": "T",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "C10": {
+      "modal_term": "W",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "H32": {
+      "modal_term": "M",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "G1": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "D34": {
+      "modal_term": "T",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "C22": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "H38": {
+      "modal_term": "L",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "D31": {
+      "modal_term": "T",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "G11": {
+      "modal_term": "W",
+      "consensus": 0.3333,
+      "n_speakers": 24
+    },
+    "D27": {
+      "modal_term": "M",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "G35": {
+      "modal_term": "L",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "B12": {
+      "modal_term": "W",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "B34": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "B21": {
+      "modal_term": "T",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "G31": {
+      "modal_term": "M",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "D8": {
+      "modal_term": "W",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "H14": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "F40": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "I10": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "H23": {
+      "modal_term": "M",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "H1": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "C27": {
+      "modal_term": "T",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "I6": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "D38": {
+      "modal_term": "L",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "E20": {
+      "modal_term": "K",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "B31": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "E4": {
+      "modal_term": "L",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "G17": {
+      "modal_term": "K",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "G25": {
+      "modal_term": "M",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "C14": {
+      "modal_term": "W",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "E5": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "D40": {
+      "modal_term": "L",
+      "consensus": 0.375,
+      "n_speakers": 24
+    },
+    "I21": {
+      "modal_term": "S",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "C12": {
+      "modal_term": "W",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "B1": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "H12": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "H35": {
+      "modal_term": "L",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "G4": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "H18": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "I5": {
+      "modal_term": "S",
+      "consensus": 0.25,
+      "n_speakers": 24
+    },
+    "G37": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "E23": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "H15": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "D28": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "C33": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "H28": {
+      "modal_term": "M",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "A0": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "C31": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "D14": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "I32": {
+      "modal_term": "M",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "D20": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "D10": {
+      "modal_term": "W",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "E21": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "G2": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "C16": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "I34": {
+      "modal_term": "L",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "D2": {
+      "modal_term": "W",
+      "consensus": 0.25,
+      "n_speakers": 24
+    },
+    "D35": {
+      "modal_term": "K",
+      "consensus": 0.1667,
+      "n_speakers": 24
+    },
+    "E28": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G0": {
+      "modal_term": "S",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "H9": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "G20": {
+      "modal_term": "K",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "H7": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "B30": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "C7": {
+      "modal_term": "W",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "C39": {
+      "modal_term": "T",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "D19": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "G40": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "G23": {
+      "modal_term": "M",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "F29": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G13": {
+      "modal_term": "K",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "I27": {
+      "modal_term": "M",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "D33": {
+      "modal_term": "T",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "H19": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F27": {
+      "modal_term": "M",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "I24": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "G14": {
+      "modal_term": "K",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "B29": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "E40": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "C8": {
+      "modal_term": "W",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "C25": {
+      "modal_term": "T",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "E2": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "B13": {
+      "modal_term": "W",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "H29": {
+      "modal_term": "M",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "I3": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "E18": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "E9": {
+      "modal_term": "W",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "I40": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "G9": {
+      "modal_term": "S",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "G34": {
+      "modal_term": "M",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "F7": {
+      "modal_term": "W",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "D24": {
+      "modal_term": "K",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "D7": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "F26": {
+      "modal_term": "M",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "C29": {
+      "modal_term": "T",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "C38": {
+      "modal_term": "T",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "G22": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "F33": {
+      "modal_term": "M",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "D12": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "I2": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "F15": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "C21": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "E34": {
+      "modal_term": "M",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "I12": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "B17": {
+      "modal_term": "T",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D26": {
+      "modal_term": "M",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "C2": {
+      "modal_term": "W",
+      "consensus": 0.25,
+      "n_speakers": 24
+    },
+    "F17": {
+      "modal_term": "K",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "F37": {
+      "modal_term": "L",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "I7": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "G32": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "B15": {
+      "modal_term": "T",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "F38": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "F8": {
+      "modal_term": "W",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "H22": {
+      "modal_term": "M",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "I4": {
+      "modal_term": "L",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "E26": {
+      "modal_term": "M",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "D6": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D32": {
+      "modal_term": "T",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "C13": {
+      "modal_term": "W",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "D36": {
+      "modal_term": "L",
+      "consensus": 0.2083,
+      "n_speakers": 24
+    },
+    "H13": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "C1": {
+      "modal_term": "W",
+      "consensus": 0.3333,
+      "n_speakers": 24
+    },
+    "E12": {
+      "modal_term": "W",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "B20": {
+      "modal_term": "T",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "F31": {
+      "modal_term": "M",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "B23": {
+      "modal_term": "T",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G33": {
+      "modal_term": "M",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "F20": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "B37": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "F11": {
+      "modal_term": "W",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "H25": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "I14": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "I28": {
+      "modal_term": "M",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "C19": {
+      "modal_term": "K",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "B2": {
+      "modal_term": "T",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "F35": {
+      "modal_term": "L",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "G10": {
+      "modal_term": "S",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "E31": {
+      "modal_term": "T",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "G18": {
+      "modal_term": "K",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G30": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "E13": {
+      "modal_term": "W",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "C5": {
+      "modal_term": "T",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "F23": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "D39": {
+      "modal_term": "L",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "H5": {
+      "modal_term": "S",
+      "consensus": 0.375,
+      "n_speakers": 24
+    },
+    "B35": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "B11": {
+      "modal_term": "W",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "I39": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "B26": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "G3": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "E22": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "F32": {
+      "modal_term": "M",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "I15": {
+      "modal_term": "S",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "H21": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "I33": {
+      "modal_term": "M",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "C17": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "B39": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "D21": {
+      "modal_term": "K",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "D30": {
+      "modal_term": "T",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "I9": {
+      "modal_term": "S",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "E1": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "H27": {
+      "modal_term": "M",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "D11": {
+      "modal_term": "W",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "H4": {
+      "modal_term": "L",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "B14": {
+      "modal_term": "W",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "E6": {
+      "modal_term": "W",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "B33": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "E0": {
+      "modal_term": "T",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "C28": {
+      "modal_term": "T",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "H17": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "G5": {
+      "modal_term": "L",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "I38": {
+      "modal_term": "L",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "D17": {
+      "modal_term": "K",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "F36": {
+      "modal_term": "L",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "E7": {
+      "modal_term": "W",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "I19": {
+      "modal_term": "K",
+      "consensus": 0.28,
+      "n_speakers": 25
+    },
+    "B28": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "E35": {
+      "modal_term": "L",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "B0": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "E11": {
+      "modal_term": "W",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "G38": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "H26": {
+      "modal_term": "M",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "D4": {
+      "modal_term": "W",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "H31": {
+      "modal_term": "M",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "F14": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "G21": {
+      "modal_term": "K",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "E16": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "H6": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "B24": {
+      "modal_term": "T",
+      "consensus": 0.84,
+      "n_speakers": 25
+    },
+    "C37": {
+      "modal_term": "L",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "B32": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "F9": {
+      "modal_term": "W",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "F3": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D23": {
+      "modal_term": "M",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "B6": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "F30": {
+      "modal_term": "M",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "C40": {
+      "modal_term": "L",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "B19": {
+      "modal_term": "T",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "B27": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "G8": {
+      "modal_term": "S",
+      "consensus": 0.24,
+      "n_speakers": 25
+    },
+    "H33": {
+      "modal_term": "M",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "C9": {
+      "modal_term": "W",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "F2": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "F19": {
+      "modal_term": "K",
+      "consensus": 0.52,
+      "n_speakers": 25
+    },
+    "D0": {
+      "modal_term": "T",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "F21": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "B3": {
+      "modal_term": "T",
+      "consensus": 0.88,
+      "n_speakers": 25
+    },
+    "C30": {
+      "modal_term": "T",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "F13": {
+      "modal_term": "K",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "I37": {
+      "modal_term": "L",
+      "consensus": 0.64,
+      "n_speakers": 25
+    },
+    "C15": {
+      "modal_term": "W",
+      "consensus": 0.44,
+      "n_speakers": 25
+    },
+    "F25": {
+      "modal_term": "M",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "E33": {
+      "modal_term": "T",
+      "consensus": 0.2,
+      "n_speakers": 25
+    },
+    "H11": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "E19": {
+      "modal_term": "K",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "G27": {
+      "modal_term": "M",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "I0": {
+      "modal_term": "S",
+      "consensus": 0.4,
+      "n_speakers": 25
+    },
+    "I31": {
+      "modal_term": "M",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "B38": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    },
+    "D16": {
+      "modal_term": "K",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "F22": {
+      "modal_term": "K",
+      "consensus": 0.68,
+      "n_speakers": 25
+    },
+    "H37": {
+      "modal_term": "L",
+      "consensus": 0.8,
+      "n_speakers": 25
+    },
+    "D5": {
+      "modal_term": "W",
+      "consensus": 0.48,
+      "n_speakers": 25
+    },
+    "B36": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "F12": {
+      "modal_term": "W",
+      "consensus": 0.36,
+      "n_speakers": 25
+    },
+    "F1": {
+      "modal_term": "L",
+      "consensus": 0.76,
+      "n_speakers": 25
+    },
+    "D29": {
+      "modal_term": "M",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "H20": {
+      "modal_term": "K",
+      "consensus": 0.56,
+      "n_speakers": 25
+    },
+    "B4": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "H36": {
+      "modal_term": "L",
+      "consensus": 0.72,
+      "n_speakers": 25
+    },
+    "D9": {
+      "modal_term": "W",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "B25": {
+      "modal_term": "T",
+      "consensus": 0.96,
+      "n_speakers": 25
+    },
+    "H16": {
+      "modal_term": "K",
+      "consensus": 0.6,
+      "n_speakers": 25
+    },
+    "G7": {
+      "modal_term": "W",
+      "consensus": 0.32,
+      "n_speakers": 25
+    },
+    "B22": {
+      "modal_term": "T",
+      "consensus": 0.92,
+      "n_speakers": 25
+    }
+  },
+  "terms": [
+    "T",
+    "M",
+    "K",
+    "L",
+    "W",
+    "S",
+    "Y",
+    "E",
+    "B",
+    "G",
+    "A",
+    "I",
+    "Q",
+    "O",
+    "H",
+    "J",
+    "C",
+    "NI",
+    "D",
+    "SI",
+    "MM",
+    "KY",
+    "V",
+    "TS",
+    "N",
+    "GG",
+    "GK",
+    "PK",
+    "NO",
+    "TN",
+    "NK",
+    "U",
+    "YO",
+    "NM",
+    "JI",
+    "MA",
+    "MX",
+    "TK",
+    "KA",
+    "TP",
+    "GJ",
+    "PI",
+    "KG",
+    "ME",
+    "KI",
+    "MP",
+    "KK",
+    "YG",
+    "AL",
+    "YU",
+    "PW",
+    "TO",
+    "NN",
+    "MK",
+    "WP",
+    "NW",
+    "YM",
+    "GY",
+    "KL",
+    "KS",
+    "KW",
+    "AY",
+    "WO",
+    "GD",
+    "PY",
+    "YI"
+  ],
+  "term_colors": {
+    "M": "#437187",
+    "B": "#649063",
+    "K": "#518e6b",
+    "Y": "#597585",
+    "T": "#d2d2d3",
+    "W": "#c9ab40",
+    "L": "#b0495c",
+    "E": "#b45062",
+    "J": "#ab5871",
+    "PK": "#c66b62",
+    "NM": "#bc4042",
+    "Q": "#c48a79",
+    "S": "#534b37",
+    "O": "#915d75",
+    "PI": "#4a2347",
+    "I": "#635643",
+    "A": "#a05e77",
+    "C": "#c88ea9",
+    "G": "#504931",
+    "KG": "#91511b",
+    "NI": "#655e41",
+    "ME": "#91511b",
+    "H": "#3b8460",
+    "SI": "#434431",
+    "KI": "#e3bfe2",
+    "N": "#b68864",
+    "TN": "#c2b8cb",
+    "NK": "#4f6159",
+    "MM": "#5e4628",
+    "YO": "#b97943",
+    "KY": "#cebfba",
+    "NO": "#8f9b6d",
+    "TK": "#618e8e",
+    "JI": "#c78984",
+    "MP": "#c67db6",
+    "MA": "#bc8688",
+    "U": "#bcb482",
+    "KK": "#f1e2e3",
+    "D": "#8589a8",
+    "V": "#719885",
+    "GG": "#b67a5c",
+    "KA": "#8e90ca",
+    "YG": "#0066a4",
+    "AL": "#f3e4ca",
+    "YU": "#f3e4ca",
+    "TS": "#d1ccdb",
+    "PW": "#666412",
+    "TO": "#666412",
+    "NN": "#c9c8e3",
+    "TP": "#58332b",
+    "MK": "#484848",
+    "MX": "#3d5045",
+    "WP": "#3c2f21",
+    "NW": "#cfeddb",
+    "GJ": "#6976b6",
+    "GK": "#5f5e18",
+    "YM": "#005359",
+    "GY": "#a6d1e1",
+    "KL": "#b6d744",
+    "KS": "#f3f3f3",
+    "KW": "#97be00",
+    "AY": "#492057",
+    "WO": "#dfe6f0",
+    "GD": "#dde7f0",
+    "PY": "#e96e84",
+    "YI": "#8a7c00"
+  },
+  "term_transcriptions": {
+    "M": "muk",
+    "B": "sambiy-arjgin/sambiy-kas",
+    "K": "minj-kimemb",
+    "Y": "maym",
+    "T": "tund",
+    "W": "walin",
+    "L": "likan",
+    "E": "sapay",
+    "J": "jikiw",
+    "PK": "pik",
+    "NM": "nikim",
+    "Q": "wilik",
+    "S": "mosimb",
+    "O": "am",
+    "PI": "pinuw",
+    "I": "milip",
+    "A": "anjerj-ay",
+    "C": "kakiy",
+    "G": "gach",
+    "KG": "kum-gip",
+    "NI": "ninim",
+    "ME": "mes-kas",
+    "H": "kochir-kas",
+    "SI": "singiy",
+    "KI": "kirin",
+    "N": "kinak",
+    "TN": "tun-silikip",
+    "NK": "nirrjg-kawan",
+    "MM": "mon-kas-milip",
+    "YO": "yolow",
+    "KY": "kayirjg",
+    "NO": "nolim",
+    "TK": "takay",
+    "JI": "jinjimb",
+    "MP": "man-pik",
+    "MA": "maling-pambil",
+    "U": "waynal",
+    "KK": "kirjak",
+    "D": "sirak",
+    "V": "kim-anjani",
+    "GG": "nigg-wilik",
+    "KA": "kamb-am",
+    "YG": "yindik-gambinj",
+    "AL": "alnam",
+    "YU": "yunf",
+    "TS": "tun-silikip",
+    "PW": "pik-wip",
+    "TO": "tomb",
+    "NN": "nin",
+    "TP": "takip",
+    "MK": "mon-kas-milip",
+    "MX": "minj-kas-milip",
+    "WP": "wolipay",
+    "NW": "nawim",
+    "GJ": "gambing",
+    "GK": "gusay-kas",
+    "YM": "koyminmin",
+    "GY": "gambiy",
+    "KL": "kinal",
+    "KS": "kosip",
+    "KW": "kawomb",
+    "AY": "ayndand",
+    "WO": "woray",
+    "GD": "gund",
+    "PY": "parey",
+    "YI": "yirjgam"
+  }
+}
