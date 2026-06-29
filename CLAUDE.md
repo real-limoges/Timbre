@@ -28,19 +28,20 @@ Source shape: `speaker_id, chip_id, term` (~25 speakers × 330 chips per languag
 Per language, output:
 ```json
 {
-  "language": "Berinmo",
+  "language": "Kalam",
   "chips": {
-    "A0": { "modal_term": "nol", "consensus": 0.83, "n_speakers": 24 },
+    "E29": { "modal_term": "M", "consensus": 0.6, "n_speakers": 25 },
     ...
   },
-  "terms": ["nol", "wor", "mehi", ...],
-  "term_colors": { "nol": "#3a8c2a", ... }
+  "terms": ["M", "B", "K", ...],
+  "term_colors": { "M": "#437187", ... },
+  "term_transcriptions": { "M": "muk", ... }
 }
 ```
 
-`modal_term` is the most common term assigned to that chip across speakers. `consensus` is the fraction of speakers who agreed with the modal term. `term_colors` is the chip-grid color the renderer uses for each term — picked by averaging the Munsell coordinates of the chips that received that term and converting to sRGB.
+`modal_term`, the `term_colors` keys, and `terms` are all WCS **term codes** (short uppercase abbreviations), not readable words — join through `term_transcriptions` for human labels (the README documents this contract). `modal_term` is the most common term assigned to that chip across speakers. `consensus` is the fraction of speakers who agreed with the modal term. `term_colors` is the chip-grid color the renderer uses for each term — picked by averaging the CIELAB coordinates of the chips that received that term and converting to sRGB.
 
-Languages to include (per the chapter plan): English baseline, Berinmo (not Himba), plus two or three from {Bellonese, Tarahumara, a Pacific "grue" language with sub-distinctions}. Eyeball the data before committing.
+Languages shipped: **Tarahumara-Central (92), Kalam (51), Nafaanra (77), Walpiri (103)** — picked by hand after eyeballing the data (see the `DEFAULT_LANGS` comment in `src/wcs.py`). The original plan named an English baseline and Berinmo, but **WCS contains neither**; that feasibility was investigated and closed (see Open questions #1). Nafaanra (3-way grue) and Kalam carry the "category boundaries differ from English" argument from fully public, pipeline-native data.
 
 **The aggregation method matters and is an argument the chapter makes.** Document it in code comments with a citation. If alternative methods produce visibly different category boundaries, generate them too and let the chapter compare — but only if the chapter actually engages with the comparison. Otherwise pick one and explain why.
 
@@ -146,7 +147,7 @@ Don't try to ship all four at once. Each one validates the next.
 
 ## Open questions
 
-1. **Languages for §5.** Berinmo confirmed. Two or three more — pick after eyeballing WCS data. The selection is itself a decision the chapter is making; don't pick by fame.
+1. **Languages for §5.** *Resolved.* Roster is Tarahumara-Central, Kalam, Nafaanra, Walpiri (all in WCS, all public). English and Berinmo are **not in WCS** and were investigated separately: **Berinmo is not possible** from public data (raw per-speaker responses are author-held, and it used a 160-chip array that doesn't map to the WCS 330) — dropped. **English** has an ideal-shape source (Lindsey & Brown 2014, exact WCS 330 array, per-speaker) but no located public download — a stretch goal contingent on acquiring that data, nothing to build today.
 2. **Sync mechanism (A vs B).** Defer until the manual copy actually feels annoying.
 3. **Term colors in WCS output.** Munsell-average-to-sRGB is the obvious method, but flat ones (one color per term, picked by hand) might read better in the splash. Decide when §5 starts rendering.
 4. **Metamer pair count.** 10 is the starting point. If the splash design wants the user to flip through them, more is better; if it's a static side-by-side, 2-3 is enough.
