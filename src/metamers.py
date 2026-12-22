@@ -51,7 +51,7 @@ from pathlib import Path
 
 import colour
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import OptimizeResult, linprog
 
 ROOT = Path(__file__).resolve().parent.parent
 CONES_PATH = ROOT / "data" / "out" / "cones.json"
@@ -169,18 +169,27 @@ def widest_pair(
     A_eq = np.hstack([A / row_norms[:, None], np.zeros((A.shape[0], 1))])
     b_eq = target / row_norms
 
-    objective = np.zeros(n_bumps + 1)
-    objective[-1] = -1.0  # maximize α
+    def solve(objective: np.ndarray, alpha_floor: float) -> OptimizeResult:
+        bounds = [(0, None)] * n_bumps + [(alpha_floor, None)]
+        return linprog(c=objective, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
+                       bounds=bounds, method="highs")
 
-    res = linprog(c=objective, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
-                  bounds=[(0, None)] * (n_bumps + 1), method="highs")
-    if res.status == 2:
+    widest = solve(np.append(np.zeros(n_bumps), -1.0), 0.0)
+    if widest.status == 2:
         return None
-    if res.status == 3:
+    if widest.status == 3:
         raise NoWalkDirection(f"step moves no bound, so α is unbounded: {d}")
-    if not res.success:
-        raise RuntimeError(f"linprog failed: {res.message}")
-    return res.x[:n_bumps], float(res.x[-1])
+    if not widest.success:
+        raise RuntimeError(f"linprog failed: {widest.message}")
+
+    # The widest α is unique but the c0 reaching it often is not, and which one
+    # HiGHS returns then varies with floating-point details across platforms.
+    # Among the widest pairs, take the one with the least total coefficient.
+    alpha = float(widest.x[-1])
+    canonical = solve(np.append(np.ones(n_bumps), 0.0), alpha * (1 - 1e-6))
+    if not canonical.success:
+        raise RuntimeError(f"linprog failed picking c0: {canonical.message}")
+    return canonical.x[:n_bumps], float(canonical.x[-1])
 
 
 def find_pair(
