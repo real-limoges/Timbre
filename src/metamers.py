@@ -21,15 +21,18 @@ Method
 1. Build a basis of 15 Gaussian bumps over 380..780 nm (σ=30 nm). 15 DOF,
    3 trichromat constraints → 12-dim null space (Type A); 2 protanope
    constraints → 13-dim (Type B). Plenty of room for distinct spectra.
-2. For each target reflectance shape `r_target` under D65, find a non-negative
-   coefficient vector c0 that hits the target tristimulus under the relevant
-   constraints (linear program).
-3. Find the null-space direction `d` that maximally separates the spectra
+2. Find the null-space direction `d` that maximally separates the spectra
    (Type A) or maximally separates the L response (Type B).
-4. Walk `α` to the boundary that keeps both c0±αd non-negative AND keeps both
-   reflectances in [0, 1]. Output spectra are reflectances; SPD = r × D65.
-5. Render to sRGB via colour-science's standard chain. Apply Machado-2009
-   protanopia simulation for the "what a protanope sees" rendering.
+3. For each target reflectance shape `r_target` under D65, solve one linear
+   program for c0 and the largest `α` such that c0±αd both hit the target,
+   stay non-negative, keep reflectance in [0, 1], and keep linear sRGB in
+   [0, 1]. Each bound must hold on both sides of c0, so it stays linear in
+   (c0, α): M·c0 ± α·|M·d|. Solving for both at once matters, since a c0
+   picked first tends to sit on a gamut edge where a symmetric step has no
+   room. Output spectra are reflectances; SPD = r × D65.
+4. Render to sRGB through the CIE 2015 observer, which shares the Stockman &
+   Sharpe cones, so Type A pairs land on one hex. Apply the Machado-2009
+   protanopia simulation in linear RGB for the "what a protanope sees" rendering.
 
 References
 ----------
@@ -48,7 +51,7 @@ from pathlib import Path
 
 import colour
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import OptimizeResult, linprog
 
 ROOT = Path(__file__).resolve().parent.parent
 CONES_PATH = ROOT / "data" / "out" / "cones.json"
@@ -88,68 +91,112 @@ def d65(wl: np.ndarray) -> np.ndarray:
     return sd.values
 
 
-def spectrum_to_srgb(spectrum: np.ndarray, wl: np.ndarray) -> np.ndarray:
-    """Reflectance spectrum → sRGB under D65 (clipped to [0, 1])."""
-    sd = colour.SpectralDistribution(dict(zip(wl.tolist(), spectrum.tolist())))
-    cmfs = colour.MSDS_CMFS["CIE 1931 2 Degree Standard Observer"].copy().align(SHAPE)
-    illum = colour.SDS_ILLUMINANTS["D65"].copy().align(SHAPE)
-    XYZ = colour.sd_to_XYZ(sd, cmfs, illum) / 100.0
-    rgb = colour.XYZ_to_sRGB(XYZ)
-    return np.clip(rgb, 0.0, 1.0)
+# Rendering uses the CIE 2015 observer: it is the XYZ form of the same Stockman &
+# Sharpe cones the pairs are solved with, so a metamer under those cones renders
+# as one hex. Its table starts at 390 nm, where our cones are already zero.
+RENDER_OBSERVER = "CIE 2015 2 Degree Standard Observer"
+RENDER_SHAPE = colour.SpectralShape(390, WL_HI, 1)
+RENDER_FROM = 390 - WL_LO
+
+PROTANOPE_M = colour.matrix_cvd_Machado2009("Protanomaly", 1.0)
 
 
-_PROTANOPE_M = colour.matrix_cvd_Machado2009("Protanomaly", 1.0)
+class NoWalkDirection(Exception):
+    pass
 
 
-def srgb_protanope(rgb: np.ndarray) -> np.ndarray:
-    return np.clip(_PROTANOPE_M @ rgb, 0.0, 1.0)
+def tristimulus(reflectance: np.ndarray) -> np.ndarray:
+    """XYZ of a 380..780 nm reflectance under D65, scaled so white has Y = 1."""
+    cmfs = colour.MSDS_CMFS[RENDER_OBSERVER].copy().align(RENDER_SHAPE)
+    illum = colour.SDS_ILLUMINANTS["D65"].copy().align(RENDER_SHAPE)
+    sd = colour.SpectralDistribution(reflectance[RENDER_FROM:], RENDER_SHAPE.wavelengths)
+    return colour.sd_to_XYZ(sd, cmfs, illum) / 100.0
 
 
-def rgb_to_hex(rgb: np.ndarray) -> str:
-    r, g, b = (int(round(c * 255)) for c in rgb)
+def linear_srgb(reflectance: np.ndarray) -> np.ndarray:
+    """Unclipped linear sRGB. Linear in the reflectance, so the LP can bound it."""
+    white_xy = colour.XYZ_to_xy(tristimulus(np.ones(WL_HI - WL_LO + 1)))
+    return colour.XYZ_to_sRGB(
+        tristimulus(reflectance), illuminant=white_xy, apply_cctf_encoding=False
+    )
+
+
+def srgb_hex(linear: np.ndarray) -> str:
+    encoded = colour.cctf_encoding(np.clip(linear, 0.0, 1.0), function="sRGB")
+    r, g, b = (int(round(c * 255)) for c in encoded)
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
-def lp_feasible_c(A: np.ndarray, target: np.ndarray, B: np.ndarray) -> np.ndarray | None:
-    """Find c ≥ 0 with A·c == target and B.T·c ∈ [0, 1] (valid reflectance).
+def protanope_linear(linear: np.ndarray) -> np.ndarray:
+    """Machado 2009 protanopia; the matrix is defined on linear RGB."""
+    return PROTANOPE_M @ linear
 
-    Uses the Chebyshev-center trick: maximize the slack `R` such that c ≥ R and
-    B.T·c ≤ 1 - R, which pushes the solution into the interior of the feasible
-    polytope. A vertex solution (linprog's default) sits on the boundary, which
-    leaves zero room to walk in any direction — fatal for the null-space step.
 
-    `A`: shape (k, N) — k tristimulus constraints (3 for trichromat, 2 for protanope).
-    `B`: shape (N, W) — basis matrix; rows are bumps over W wavelengths.
+def widest_pair(
+    A: np.ndarray, target: np.ndarray, B: np.ndarray, G: np.ndarray, d: np.ndarray
+) -> tuple[np.ndarray, float] | None:
+    """Find c0 and the largest α such that both c0 ± α·d hit `target` and stay valid.
+
+    `A` (k, N): tristimulus rows. `B` (N, W): the bump basis. `d` (N,): a unit
+    null-space step. `G` (3, N): linear sRGB per bump, or (0, N) when `A` already
+    fixes the color, since rows nearly parallel to `A`'s leave HiGHS unable to solve.
     """
-    n_bumps, n_wl = B.shape
-    n_var = n_bumps + 1  # variables: [c (N), R (1)]; objective: maximize R.
+    n_bumps = len(d)
 
-    obj = np.zeros(n_var)
-    obj[-1] = -1.0
+    def floor_rows(M: np.ndarray) -> np.ndarray:  # M·c0 - α|M·d| ≥ 0
+        return np.hstack([-M, np.abs(M @ d)[:, None]])
 
-    A_eq = np.hstack([A, np.zeros((A.shape[0], 1))])
-    b_eq = target
+    def ceiling_rows(M: np.ndarray) -> np.ndarray:  # M·c0 + α|M·d| ≤ 1
+        return np.hstack([M, np.abs(M @ d)[:, None]])
 
-    # -c + R·1 ≤ 0  (forces c ≥ R)
-    A_ub_lo = np.hstack([-np.eye(n_bumps), np.ones((n_bumps, 1))])
-    b_ub_lo = np.zeros(n_bumps)
-    # B.T·c + R·1 ≤ 1  (forces reflectance ≤ 1 - R)
-    A_ub_hi = np.hstack([B.T, np.ones((n_wl, 1))])
-    b_ub_hi = np.ones(n_wl)
+    eye = np.eye(n_bumps)
+    A_ub = np.vstack([
+        floor_rows(eye),
+        floor_rows(B.T),
+        ceiling_rows(B.T),
+        floor_rows(G),
+        ceiling_rows(G),
+    ])
+    b_ub = np.concatenate([
+        np.zeros(n_bumps),
+        np.zeros(B.shape[1]),
+        np.ones(B.shape[1]),
+        np.zeros(len(G)),
+        np.ones(len(G)),
+    ])
+    # Cone rows run to ~1e3 against bounds of 1; unit rows keep HiGHS well scaled.
+    row_norms = np.linalg.norm(A, axis=1)
+    A_eq = np.hstack([A / row_norms[:, None], np.zeros((A.shape[0], 1))])
+    b_eq = target / row_norms
 
-    A_ub = np.vstack([A_ub_lo, A_ub_hi])
-    b_ub = np.concatenate([b_ub_lo, b_ub_hi])
+    def solve(objective: np.ndarray, alpha_floor: float) -> OptimizeResult:
+        bounds = [(0, None)] * n_bumps + [(alpha_floor, None)]
+        return linprog(c=objective, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
+                       bounds=bounds, method="highs")
 
-    bounds = [(0, None)] * n_bumps + [(0, None)]
-    res = linprog(c=obj, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
-                  bounds=bounds, method="highs")
-    return res.x[:n_bumps] if res.success else None
+    widest = solve(np.append(np.zeros(n_bumps), -1.0), 0.0)
+    if widest.status == 2:
+        return None
+    if widest.status == 3:
+        raise NoWalkDirection(f"step moves no bound, so α is unbounded: {d}")
+    if not widest.success:
+        raise RuntimeError(f"linprog failed: {widest.message}")
+
+    # The widest α is unique but the c0 reaching it often is not, and which one
+    # HiGHS returns then varies with floating-point details across platforms.
+    # Among the widest pairs, take the one with the least total coefficient.
+    alpha = float(widest.x[-1])
+    canonical = solve(np.append(np.ones(n_bumps), 0.0), alpha * (1 - 1e-6))
+    if not canonical.success:
+        raise RuntimeError(f"linprog failed picking c0: {canonical.message}")
+    return canonical.x[:n_bumps], float(canonical.x[-1])
 
 
 def find_pair(
     A_constraint: np.ndarray,
     target: np.ndarray,
     B: np.ndarray,
+    G: np.ndarray,
     objective_row: np.ndarray | None,
 ) -> tuple[np.ndarray, np.ndarray] | None:
     """Find two reflectance spectra hitting `target` under `A_constraint`.
@@ -158,10 +205,6 @@ def find_pair(
     this is the L cone response). If None, picks the null-space direction with
     the largest spectral L2 norm (for Type A).
     """
-    c0 = lp_feasible_c(A_constraint, target, B)
-    if c0 is None:
-        return None
-
     # Null space of A_constraint via SVD.
     _, _, vt = np.linalg.svd(A_constraint, full_matrices=True)
     null_basis = vt[A_constraint.shape[0]:]  # (N - k, N)
@@ -183,25 +226,10 @@ def find_pair(
 
     d = d / np.linalg.norm(d)
 
-    # Walk α to the boundary keeping both c0 ± αd ≥ 0 AND B.T(c0 ± αd) ∈ [0, 1].
-    spec0 = B.T @ c0
-    spec_d = B.T @ d
-    bounds = []
-    for c0_i, d_i in zip(c0, d):
-        if d_i > 1e-12:
-            bounds.append(c0_i / d_i)
-        elif d_i < -1e-12:
-            bounds.append(-c0_i / d_i)
-    for s0_i, sd_i in zip(spec0, spec_d):
-        if sd_i > 1e-12:
-            bounds.append((1.0 - s0_i) / sd_i)
-            bounds.append(s0_i / sd_i)
-        elif sd_i < -1e-12:
-            bounds.append(-(1.0 - s0_i) / sd_i)
-            bounds.append(-s0_i / sd_i)
-    if not bounds:
+    solution = widest_pair(A_constraint, target, B, G, d)
+    if solution is None:
         return None
-    alpha = 0.95 * min(b for b in bounds if b > 0)
+    c0, alpha = solution
     if alpha < 1e-6:
         return None
     c1 = c0 + alpha * d
@@ -213,6 +241,7 @@ def build_pairs() -> dict:
     wl = np.arange(WL_LO, WL_HI + 1)
     LMS = load_cones()
     B = make_basis(wl)  # (N_bumps, W)
+    G = np.stack([linear_srgb(bump) for bump in B], axis=1)  # (3, N_bumps)
     illum = d65(wl)
 
     # Reflectance → tristimulus matrix:  LMS · (illum * r) = (LMS * illum) @ r
@@ -234,19 +263,25 @@ def build_pairs() -> dict:
 
     pairs = []
     for label, r_target in targets:
+        target_rgb = linear_srgb(r_target)
+        if not ((target_rgb >= 0.0).all() and (target_rgb <= 1.0).all()):
+            print(f"  skip trichromat-match {label}: target is outside sRGB")
+            continue
         target_lms = (LMS * illum[None, :]) @ r_target
-        result = find_pair(A_full, target_lms, B, objective_row=None)
+        # Both spectra share the target's color, so the gamut check above covers them.
+        no_gamut_rows = np.empty((0, B.shape[0]))
+        result = find_pair(A_full, target_lms, B, no_gamut_rows, objective_row=None)
         if result is None:
-            print(f"  skip trichromat-match {label}: LP infeasible")
+            print(f"  skip trichromat-match {label}: no valid pair")
             continue
         s1, s2 = result
         pairs.append(_pair_record(f"tri-{label}", "trichromat_match", label, s1, s2, wl))
 
     for label, r_target in targets:
         target_ms = ((LMS * illum[None, :]) @ r_target)[1:]  # M, S only
-        result = find_pair(A_ms, target_ms, B, objective_row=L_row[0])
+        result = find_pair(A_ms, target_ms, B, G, objective_row=L_row[0])
         if result is None:
-            print(f"  skip protanope-match {label}: LP infeasible")
+            print(f"  skip protanope-match {label}: no valid pair")
             continue
         s1, s2 = result
         pairs.append(_pair_record(f"pro-{label}", "protanope_match", label, s1, s2, wl))
@@ -271,8 +306,8 @@ def _pair_record(
     s2: np.ndarray,
     wl: np.ndarray,
 ) -> dict:
-    rgb1 = spectrum_to_srgb(s1, wl)
-    rgb2 = spectrum_to_srgb(s2, wl)
+    rgb1 = linear_srgb(s1)
+    rgb2 = linear_srgb(s2)
     return {
         "id": pair_id,
         "type": pair_type,
@@ -281,8 +316,8 @@ def _pair_record(
             [round(float(x), 6) for x in s1],
             [round(float(x), 6) for x in s2],
         ],
-        "srgb_trichromat": [rgb_to_hex(rgb1), rgb_to_hex(rgb2)],
-        "srgb_protanope": [rgb_to_hex(srgb_protanope(rgb1)), rgb_to_hex(srgb_protanope(rgb2))],
+        "srgb_trichromat": [srgb_hex(rgb1), srgb_hex(rgb2)],
+        "srgb_protanope": [srgb_hex(protanope_linear(rgb1)), srgb_hex(protanope_linear(rgb2))],
     }
 
 

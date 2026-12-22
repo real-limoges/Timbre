@@ -1,0 +1,20 @@
+# Weekly pull requests that keep the pinned action SHAs and uv.lock current.
+# Each one runs through CI like any other change.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Patch and minor bumps arrive together; a major bump gets its own PR.
+      uv-compatible:
+        update-types: [minor, patch]

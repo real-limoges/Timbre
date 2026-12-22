@@ -1,7 +1,7 @@
 {
   "observer": "Stockman & Sharpe 2-deg cone fundamentals (2000)",
   "units": "energy-linear, peak-normalized to 1.0",
-  "source": "http://www.cvrl.org/database/data/cones/linss2_10e_1.csv",
+  "source": "CVRL linss2_10e_1, via colour-science (Stockman & Sharpe 2 Degree Cone Fundamentals)",
   "step_nm": 1,
   "wavelengths_nm": [
     380,

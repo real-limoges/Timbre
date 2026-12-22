@@ -51,7 +51,8 @@ The §2 / §6 protanope toggle. Stockman & Sharpe 2000, 2-deg cone fundamentals,
 
 Output: `cones.json` with three flat arrays.
 
-Source: `http://www.cvrl.org/` has the canonical CSV. Don't redistribute the source; download fresh, cite, transform.
+Source: CVRL's `linss2_10e_1.csv` (`https://www.cvrl.org/`), read from the copy `colour-science` bundles, so the build needs no network.
+Cite CVRL.
 
 Used by:
 - §2 SVG curves (Fugue reads the JSON at compile time, renders three smooth paths).
@@ -85,7 +86,7 @@ The most trivial product; you could hand-bake the values and skip the script. Ke
 
 ## Toolchain
 
-- **Python 3.11+**, managed by **`uv`**.
+- **Python 3.14** (`.python-version`), managed by **`uv`**.
 - **`colour-science`** for all spectral → tristimulus → sRGB work. This package is the reason Timbre is Python and not Ruby; it's the canonical, maintained library for colorimetric math, and rolling spectral transforms by hand is exactly how subtle bugs land in published figures.
 - **`numpy`** for array work (transitively pulled by `colour-science` anyway).
 - **`requests`** for the WCS download. Cache locally.
@@ -119,7 +120,7 @@ timbre/
 │   ├── raw/               # cached downloads, .gitignored
 │   └── out/               # generated artifacts, committed
 ├── tests/                 # tiny smoke tests per script
-└── Makefile               # `make all`, `make wcs`, etc.
+└── justfile               # `just all`, `just wcs`, `just pre-push`, etc.
 ```
 
 `data/raw/` gitignored to keep the repo small; the scripts re-download on a fresh clone. Cache so iteration is fast.
@@ -130,7 +131,7 @@ timbre/
 
 Two reasonable shapes:
 
-**A. Manual copy.** Run `make all` here, `cp data/out/* ../fugue/priv/color/`, commit on the Fugue side. Honest about how rarely it runs.
+**A. Manual copy.** Run `just all` here, `cp data/out/* ../fugue/priv/color/`, commit on the Fugue side. Honest about how rarely it runs.
 
 **B. Submodule.** Add `timbre/` as a submodule under Fugue's `priv/color/_src/` and have a mix task copy the artifacts. More plumbing, less manual error.
 

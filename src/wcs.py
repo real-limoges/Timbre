@@ -49,6 +49,7 @@ Aggregation choices (an argument the chapter makes)
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import unicodedata
@@ -65,15 +66,19 @@ OUT_DIR = ROOT / "data" / "out" / "wcs"
 
 # GitHub mirror — bit-identical to Berkeley canonical, used because the Berkeley
 # host is intermittently unreachable. Citations still point at Berkeley.
-MIRROR_BASE = "https://raw.githubusercontent.com/jvosten/wcs/master/data-raw"
-RAW_FILES = (
-    "term.txt",
-    "chip.txt",
-    "dict.txt",
-    "cnum-vhcm-lab-new.txt",
-    "spkr-lsas.txt",
-    "wcs_iso_codes.csv",
+# Pinned to a commit so an upstream push can't change our inputs.
+MIRROR_BASE = (
+    "https://raw.githubusercontent.com/jvosten/wcs/"
+    "f4769b9f2faa2ebd907fc91a65982f49f28146e2/data-raw"
 )
+RAW_SHA256 = {
+    "term.txt": "5498b156aed2f82599e81e54af49d546d3e98695fb16ac9b31efb1d810cca971",
+    "chip.txt": "f8541965f3a4a1cc86ee6402d82f696276e235256b08bacce3294e1784418379",
+    "dict.txt": "1b2d034166e2ea38faa00eab85f773ac3119b2231d9db56fdacc4da156f03203",
+    "cnum-vhcm-lab-new.txt": "82864ac378e051b6daa85e396f8e6f6d187c56d815938914b580e046dd95e3dc",
+    "spkr-lsas.txt": "6c48ebb6c15e9c1e9940df634daef2f5144e4d96b6727615b60239f267a0753d",
+    "wcs_iso_codes.csv": "90da94aaf5d396b1e5524e1a5a155faec2cdc89207f9b8301592f72696e9181f",
+}
 
 # Pick languages by lang_nr (LNUM in WCS files). Adjust by hand after eyeballing
 # the data — the choice is itself a §5 decision. WCS does NOT include English
@@ -87,14 +92,28 @@ DEFAULT_LANGS = (
 )
 
 
+class ChecksumMismatch(Exception):
+    pass
+
+
+def verified(name: str, content: bytes, source: str) -> bytes:
+    digest = hashlib.sha256(content).hexdigest()
+    if digest != RAW_SHA256[name]:
+        raise ChecksumMismatch(f"{source}: sha256 {digest}, expected {RAW_SHA256[name]}")
+    return content
+
+
 def fetch(name: str) -> Path:
     path = RAW_DIR / name
     if path.exists():
+        verified(name, path.read_bytes(), str(path))
         return path
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    resp = requests.get(f"{MIRROR_BASE}/{name}", timeout=120)
+    url = f"{MIRROR_BASE}/{name}"
+    resp = requests.get(url, timeout=120)
     resp.raise_for_status()
-    path.write_bytes(resp.content)
+    content = verified(name, resp.content, url)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
     return path
 
 
@@ -284,7 +303,7 @@ def slugify(name: str) -> str:
 
 def main(lnums: tuple[int, ...] = DEFAULT_LANGS) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for f in RAW_FILES:
+    for f in RAW_SHA256:
         fetch(f)
     languages = load_languages()
     chip_lab = load_chip_lab()

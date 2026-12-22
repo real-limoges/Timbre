@@ -18,11 +18,14 @@ Four small JSON artifacts in `data/out/`, consumed at compile time by Fugue:
 ## Usage
 
 ```sh
-uv sync                # install deps
-make all               # regenerate every artifact
-make gamut             # one product
-make sync-fugue        # cp data/out/* into ../fugue/priv/color/
+just setup             # install deps, turn on the pre-push hook
+just all               # regenerate every artifact
+just gamut             # one product
+just pre-push          # lint, tests, and data/out matches what's committed (CI runs this too)
+just sync-fugue        # cp data/out/* into ../fugue/priv/color/
 ```
+
+Every download is pinned by sha256 in its script; a mismatch stops the run.
 
 Each script is independent and runs offline. `data/raw/` caches downloads (gitignored);
 `data/out/` is committed.
@@ -134,10 +137,11 @@ Documented in full in the `src/wcs.py` module docstring. In brief:
 
 ## Sources & citations
 
-- **Berkeley WCS** — Kay, Cook, Berlin, Maffi. <https://www1.icsi.berkeley.edu/wcs/data.html>. Public domain.
-  Fetched via the bit-identical `jvosten/wcs` GitHub mirror when the Berkeley host is unreachable; cite Berkeley.
-- **Stockman & Sharpe (2000)** — 2-deg cone fundamentals. <http://www.cvrl.org/>.
-- **CIE 1931 colorimetric system** — standard 2-deg observer, via `colour-science`.
+- **Berkeley WCS:** Kay, Cook, Berlin, Maffi. <https://www1.icsi.berkeley.edu/wcs/data.html>. Public domain.
+- **Stockman & Sharpe (2000):** 2-deg cone fundamentals. <https://www.cvrl.org/>.
+- **CIE 1931 colorimetric system:** standard 2-deg observer, via `colour-science`.
+- **CIE 2015 colorimetric system:** 2-deg observer built on the Stockman & Sharpe cones, via `colour-science`.
+  It renders the metamer pairs.
 
 ## Sync into Fugue
 
@@ -158,5 +162,5 @@ src/        # one .py per artifact
 data/raw/   # cached downloads (gitignored)
 data/out/   # generated JSON (committed)
 tests/      # smoke tests
-Makefile    # `make all`, `make <product>`, `make sync-fugue`
+justfile    # `just all`, `just <product>`, `just pre-push`, `just sync-fugue`
 ```
