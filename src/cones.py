@@ -23,6 +23,7 @@ References
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -35,20 +36,33 @@ OUT_PATH = ROOT / "data" / "out" / "cones.json"
 
 # 2-deg, energy-linear ("linss"), 1 nm step ("_1"). The "10e" suffix is CVRL's
 # convention for the peak-normalized variant printed at 10-digit precision.
-SOURCE_URL = "http://www.cvrl.org/database/data/cones/linss2_10e_1.csv"
+SOURCE_URL = "https://www.cvrl.org/database/data/cones/linss2_10e_1.csv"
+SOURCE_SHA256 = "98459f0a176a694f9421156020a77a63d7d337df47fc7f0e34c797b913548516"
 
 WL_LO, WL_HI = 380, 780
 EXPECTED_N = WL_HI - WL_LO + 1  # 401
 
 
+class ChecksumMismatch(Exception):
+    pass
+
+
+def verified(content: bytes, source: str) -> bytes:
+    digest = hashlib.sha256(content).hexdigest()
+    if digest != SOURCE_SHA256:
+        raise ChecksumMismatch(f"{source}: sha256 {digest}, expected {SOURCE_SHA256}")
+    return content
+
+
 def fetch_csv() -> str:
     if RAW_PATH.exists():
-        return RAW_PATH.read_text()
-    RAW_PATH.parent.mkdir(parents=True, exist_ok=True)
+        return verified(RAW_PATH.read_bytes(), str(RAW_PATH)).decode()
     resp = requests.get(SOURCE_URL, timeout=30)
     resp.raise_for_status()
-    RAW_PATH.write_text(resp.text)
-    return resp.text
+    content = verified(resp.content, SOURCE_URL)
+    RAW_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RAW_PATH.write_bytes(content)
+    return content.decode()
 
 
 def parse(text: str) -> tuple[list[int], list[float], list[float], list[float]]:
@@ -66,22 +80,22 @@ def parse(text: str) -> tuple[list[int], list[float], list[float], list[float]]:
             w = int(float(row[0]))
         except ValueError:
             continue
-        l = float(row[1]) if row[1].strip() else 0.0
-        m = float(row[2]) if row[2].strip() else 0.0
+        long = float(row[1]) if row[1].strip() else 0.0
+        medium = float(row[2]) if row[2].strip() else 0.0
         s_raw = row[3].strip() if len(row) > 3 else ""
-        s = float(s_raw) if s_raw else 0.0
-        raw[w] = (l, m, s)
+        short = float(s_raw) if s_raw else 0.0
+        raw[w] = (long, medium, short)
 
     wl: list[int] = []
     L: list[float] = []
     M: list[float] = []
     S: list[float] = []
     for w in range(WL_LO, WL_HI + 1):
-        l, m, s = raw.get(w, (0.0, 0.0, 0.0))
+        long, medium, short = raw.get(w, (0.0, 0.0, 0.0))
         wl.append(w)
-        L.append(l)
-        M.append(m)
-        S.append(s)
+        L.append(long)
+        M.append(medium)
+        S.append(short)
     return wl, L, M, S
 
 
