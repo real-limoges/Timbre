@@ -51,7 +51,8 @@ The §2 / §6 protanope toggle. Stockman & Sharpe 2000, 2-deg cone fundamentals,
 
 Output: `cones.json` with three flat arrays.
 
-Source: `https://www.cvrl.org/` has the canonical CSV. Don't redistribute the source; download fresh, cite, transform.
+Source: CVRL's `linss2_10e_1.csv` (`https://www.cvrl.org/`), read from the copy `colour-science` bundles, so the build needs no network.
+Cite CVRL.
 
 Used by:
 - §2 SVG curves (Fugue reads the JSON at compile time, renders three smooth paths).
